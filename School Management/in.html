@@ -1,0 +1,1508 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dambazau EduSuite - Smart School Management, Simplified</title>
+    <!-- Modern Font: Inter (Readable and Professional) -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap" rel="stylesheet">
+    <!-- Icon Library: Font Awesome for professional icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <style>
+        /* ------------------------------------- */
+        /* 1. CSS Global & Variables */
+        /* ------------------------------------- */
+        :root {
+            --color-primary: #0f172a; /* Deep Navy Blue */
+            --color-secondary: #f59e0b; /* Bright Amber/Gold (Logo Accent) */
+            --color-tertiary: #4ade80; /* Tech Green (Innovation Accent) */
+            --color-light: #f8fafc; /* Off-White/Light Gray */
+            --color-white: #ffffff;
+            --color-shadow-soft: rgba(15, 23, 42, 0.08); /* Soft shadow */
+            --color-glass-bg: rgba(255, 255, 255, 0.1); /* Light glass */
+            --font-family: 'Inter', sans-serif;
+        }
+
+        *, *::before, *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: var(--font-family);
+            background-color: var(--color-light);
+            color: var(--color-primary);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* Utility Classes */
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-padding {
+            padding: 80px 0;
+        }
+
+        .text-center {
+            text-align: center;
+        }
+
+        h2 {
+            font-size: clamp(2rem, 4vw, 2.5rem);
+            font-weight: 800;
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            font-size: 1.15rem;
+            color: var(--color-primary);
+            margin-bottom: 50px;
+            font-weight: 500;
+        }
+
+        .highlight-text {
+            color: var(--color-secondary);
+        }
+
+        /* Buttons */
+        .btn {
+            display: inline-block;
+            padding: 12px 28px;
+            margin: 10px 10px 10px 0;
+            font-weight: 600;
+            border-radius: 8px;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px var(--color-shadow-soft);
+            border: 2px solid transparent;
+        }
+
+        .btn-primary {
+            background-color: var(--color-primary);
+            color: var(--color-white);
+            border-color: var(--color-primary);
+        }
+
+        .btn-primary:hover {
+            background-color: var(--color-white);
+            color: var(--color-primary);
+            border-color: var(--color-primary);
+            box-shadow: 0 6px 20px rgba(15, 23, 42, 0.2);
+            transform: translateY(-2px);
+        }
+
+        .btn-secondary {
+            background-color: var(--color-secondary);
+            color: var(--color-primary);
+            border-color: var(--color-secondary);
+        }
+
+        .btn-secondary:hover {
+            background-color: var(--color-primary);
+            color: var(--color-white);
+            border-color: var(--color-primary);
+            box-shadow: 0 6px 20px rgba(245, 158, 11, 0.4);
+            transform: translateY(-2px);
+        }
+
+        /* Scroll Animation Utility */
+        .animate-on-scroll {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+        }
+
+        .animate-on-scroll.is-visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        /* ------------------------------------- */
+        /* 2. Navigation */
+        /* ------------------------------------- */
+        header {
+            background-color: var(--color-white);
+            box-shadow: 0 2px 10px var(--color-shadow-soft);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            padding: 15px 0;
+        }
+
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 900;
+            color: var(--color-primary);
+            text-decoration: none;
+        }
+
+        .logo span {
+            color: var(--color-secondary);
+        }
+
+        .nav-links {
+            list-style: none;
+            display: flex;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--color-primary);
+            margin-left: 30px;
+            font-weight: 500;
+            transition: color 0.3s ease;
+        }
+
+        .nav-links a:hover {
+            color: var(--color-secondary);
+        }
+
+        /* Mobile Menu Button */
+        .menu-toggle {
+            display: none;
+            cursor: pointer;
+            font-size: 1.5rem;
+        }
+
+        /* Mobile Navigation Overlay */
+        .nav-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: var(--color-primary);
+            z-index: 999;
+            transform: translateX(100%);
+            transition: transform 0.4s ease-in-out;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .nav-overlay.open {
+            transform: translateX(0);
+        }
+
+        .overlay-links {
+            list-style: none;
+            text-align: center;
+        }
+
+        .overlay-links a {
+            display: block;
+            color: var(--color-white);
+            font-size: 2rem;
+            padding: 15px 0;
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .overlay-links a:hover {
+            color: var(--color-secondary);
+        }
+
+        .close-btn {
+            position: absolute;
+            top: 25px;
+            right: 25px;
+            color: var(--color-white);
+            font-size: 2rem;
+            cursor: pointer;
+        }
+        
+        /* ------------------------------------- */
+        /* 3. Hero Section */
+        /* ------------------------------------- */
+        .hero-section {
+            background: linear-gradient(135deg, var(--color-primary) 0%, #1e3a8a 100%);
+            color: var(--color-white);
+            padding: 100px 0;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-content {
+            z-index: 10;
+            position: relative;
+        }
+
+        .hero-title {
+            font-size: clamp(2.5rem, 6vw, 4.5rem);
+            font-weight: 900;
+            line-height: 1.1;
+            margin-bottom: 20px;
+        }
+
+        .hero-title .highlight-text {
+            color: var(--color-secondary);
+        }
+
+        .hero-tagline {
+            font-size: clamp(1.2rem, 3vw, 2rem);
+            font-weight: 300;
+            margin-bottom: 30px;
+        }
+
+        .hero-subtitle {
+            font-size: 1rem;
+            font-weight: 500;
+            margin-bottom: 40px;
+            color: rgba(255, 255, 255, 0.8);
+        }
+
+        /* Subtle Background Animation (Animated Gradient Motion) */
+        .hero-section::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle at center, rgba(74, 222, 128, 0.1) 0%, transparent 70%);
+            animation: gradient-move 25s linear infinite;
+        }
+
+        @keyframes gradient-move {
+            0% { transform: translate(0, 0) rotate(0deg); }
+            100% { transform: translate(100%, 100%) rotate(360deg); }
+        }
+
+        .hero-actions .btn {
+            background-color: var(--color-secondary);
+            color: var(--color-primary);
+            border-color: var(--color-secondary);
+        }
+
+        .hero-actions .btn-secondary {
+            background-color: transparent;
+            color: var(--color-white);
+            border-color: var(--color-white);
+        }
+
+        .hero-actions .btn-secondary:hover {
+            background-color: var(--color-secondary);
+            color: var(--color-primary);
+            border-color: var(--color-secondary);
+        }
+
+        /* ------------------------------------- */
+        /* 4. Company Overview & Animated Cards */
+        /* ------------------------------------- */
+        .overview-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+
+        .overview-card {
+            background-color: var(--color-white);
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 10px 30px var(--color-shadow-soft);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .overview-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(15, 23, 42, 0.15);
+        }
+
+        .overview-card i {
+            font-size: 2rem;
+            color: var(--color-secondary);
+            margin-bottom: 15px;
+            display: block;
+        }
+
+        .overview-card h3 {
+            font-size: 1.4rem;
+            margin-bottom: 10px;
+            font-weight: 700;
+        }
+
+        /* ------------------------------------- */
+        /* 5. Mission & Vision */
+        /* ------------------------------------- */
+        .mv-grid {
+            display: flex;
+            gap: 30px;
+        }
+
+        .mv-card {
+            flex: 1;
+            padding: 40px;
+            border-radius: 15px;
+            box-shadow: 0 8px 25px rgba(15, 23, 42, 0.1);
+            transition: all 0.5s ease;
+        }
+
+        .mv-card.mission {
+            background: linear-gradient(135deg, var(--color-secondary), #fcd34d);
+            color: var(--color-primary);
+        }
+
+        .mv-card.vision {
+            background: linear-gradient(135deg, var(--color-tertiary), #86efac);
+            color: var(--color-primary);
+        }
+
+        .mv-card i {
+            font-size: 3rem;
+            margin-bottom: 20px;
+            display: block;
+            color: var(--color-primary);
+        }
+
+        .mv-card h3 {
+            font-size: 1.8rem;
+            font-weight: 800;
+            margin-bottom: 15px;
+        }
+
+        /* ------------------------------------- */
+        /* 6. Target Audience (Tabs) */
+        /* ------------------------------------- */
+        .audience-tabs {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 30px;
+        }
+
+        .tab-btn {
+            background-color: transparent;
+            border: none;
+            padding: 15px 30px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: var(--color-primary);
+            cursor: pointer;
+            border-bottom: 3px solid transparent;
+            transition: all 0.3s ease;
+        }
+
+        .tab-btn.active {
+            border-bottom-color: var(--color-secondary);
+            color: var(--color-secondary);
+            background-color: rgba(245, 158, 11, 0.1);
+            border-radius: 5px 5px 0 0;
+        }
+
+        .tab-content {
+            padding: 30px;
+            border: 1px solid #e2e8f0;
+            border-radius: 0 0 12px 12px;
+            background-color: var(--color-white);
+        }
+
+        .tab-pane {
+            display: none;
+            animation: fadeIn 0.5s ease-in-out;
+        }
+
+        .tab-pane.active {
+            display: block;
+        }
+
+        .audience-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+        }
+
+        .audience-card {
+            padding: 20px;
+            border-radius: 10px;
+            border: 1px solid #e2e8f0;
+            background-color: var(--color-light);
+        }
+
+        .audience-card h4 {
+            font-size: 1.2rem;
+            font-weight: 700;
+            margin-bottom: 10px;
+            border-bottom: 2px solid var(--color-tertiary);
+            display: inline-block;
+            padding-bottom: 5px;
+        }
+        
+        /* ------------------------------------- */
+        /* 7. Brand Messaging (Glassmorphism Cards) */
+        /* ------------------------------------- */
+        .messaging-section {
+            background: linear-gradient(135deg, var(--color-light), #e2e8f0);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .message-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+        }
+
+        .message-card {
+            background: var(--color-glass-bg); /* Subtle glass background */
+            backdrop-filter: blur(5px);
+            border-radius: 15px;
+            padding: 30px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            transition: transform 0.4s ease, box-shadow 0.4s ease;
+            text-align: center;
+        }
+
+        .message-card:hover {
+            transform: translateY(-10px) scale(1.02);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.2);
+        }
+
+        .message-card i {
+            font-size: 2.5rem;
+            color: var(--color-secondary);
+            margin-bottom: 15px;
+            background-color: var(--color-white);
+            padding: 15px;
+            border-radius: 50%;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .message-card h4 {
+            font-size: 1.3rem;
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+
+        /* ------------------------------------- */
+        /* 8. Core Solutions (Grid) */
+        /* ------------------------------------- */
+        .solutions-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+        }
+
+        .solution-item {
+            display: flex;
+            align-items: center;
+            padding: 20px;
+            background-color: var(--color-white);
+            border-radius: 10px;
+            box-shadow: 0 5px 15px var(--color-shadow-soft);
+            transition: all 0.3s ease;
+        }
+
+        .solution-item:hover {
+            transform: scale(1.03);
+            box-shadow: 0 8px 20px rgba(15, 23, 42, 0.15);
+            border-left: 5px solid var(--color-tertiary);
+        }
+
+        .solution-icon {
+            font-size: 1.5rem;
+            color: var(--color-primary);
+            width: 40px;
+            height: 40px;
+            min-width: 40px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            border-radius: 50%;
+            background-color: var(--color-tertiary);
+            margin-right: 15px;
+            color: var(--color-white);
+        }
+
+        .solution-item span {
+            font-weight: 600;
+            color: var(--color-primary);
+        }
+
+        /* ------------------------------------- */
+        /* 9. Key Platform Features (Timeline) */
+        /* ------------------------------------- */
+        .timeline {
+            position: relative;
+            max-width: 800px;
+            margin: 0 auto;
+            padding-left: 30px;
+        }
+
+        .timeline::after {
+            content: '';
+            position: absolute;
+            width: 3px;
+            background-color: var(--color-secondary);
+            top: 0;
+            bottom: 0;
+            left: 10px;
+        }
+
+        .timeline-item {
+            padding: 10px 0 30px 40px;
+            position: relative;
+            background-color: inherit;
+        }
+
+        .timeline-item-icon {
+            width: 25px;
+            height: 25px;
+            position: absolute;
+            left: 0;
+            top: 15px;
+            background-color: var(--color-primary);
+            border: 3px solid var(--color-secondary);
+            border-radius: 50%;
+            z-index: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--color-white);
+            font-size: 0.8rem;
+            transition: all 0.6s ease;
+        }
+
+        .timeline-item.is-visible .timeline-item-icon {
+            background-color: var(--color-tertiary);
+            border-color: var(--color-primary);
+        }
+        
+        .timeline-item h4 {
+            font-weight: 700;
+            color: var(--color-primary);
+            margin-bottom: 5px;
+        }
+
+        .timeline-item p {
+            font-size: 0.95rem;
+        }
+
+        /* ------------------------------------- */
+        /* 10. CEO / Managing Director Section */
+        /* ------------------------------------- */
+        .ceo-section {
+            background-color: var(--color-primary);
+            color: var(--color-white);
+            padding: 100px 0;
+        }
+
+        .ceo-card {
+            max-width: 450px;
+            margin: 0 auto;
+            text-align: center;
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(8px);
+            border-radius: 20px;
+            padding: 40px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+            transition: transform 0.5s ease, opacity 0.5s ease;
+        }
+        
+        /* Animation: Fade in and subtle scale */
+        .ceo-card.is-visible {
+            opacity: 1;
+            transform: scale(1);
+        }
+        .ceo-card {
+            opacity: 0;
+            transform: scale(0.95);
+        }
+
+        .ceo-photo-frame {
+            width: 150px;
+            height: 150px;
+            margin: 0 auto 20px;
+            border-radius: 50%;
+            padding: 5px;
+            /* Glowing Ring Effect matching the logo/accent color */
+            background: linear-gradient(45deg, var(--color-secondary), var(--color-tertiary));
+            animation: pulse-ring 4s infinite ease-in-out;
+            box-shadow: 0 0 15px var(--color-secondary);
+        }
+
+        .ceo-photo {
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 5px solid var(--color-primary); /* High contrast inner border */
+        }
+        
+        @keyframes pulse-ring {
+            0% { box-shadow: 0 0 0 0px rgba(245, 158, 11, 0.5); }
+            50% { box-shadow: 0 0 0 15px rgba(245, 158, 11, 0); }
+            100% { box-shadow: 0 0 0 0px rgba(245, 158, 11, 0.5); }
+        }
+
+        .ceo-name {
+            font-size: 2rem;
+            font-weight: 900;
+            margin-bottom: 5px;
+            color: var(--color-white);
+        }
+
+        .ceo-title {
+            font-size: 1.2rem;
+            font-weight: 500;
+            color: var(--color-secondary);
+            margin-bottom: 20px;
+        }
+
+        .ceo-bio {
+            font-size: 1rem;
+            line-height: 1.8;
+            color: rgba(255, 255, 255, 0.8);
+            margin-bottom: 30px;
+        }
+
+        .ceo-details {
+            margin-top: 30px;
+            text-align: left;
+            color: rgba(255, 255, 255, 0.9);
+        }
+
+        .ceo-details h4 {
+            font-size: 1.1rem;
+            color: var(--color-secondary);
+            margin-top: 20px;
+            margin-bottom: 10px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+            padding-bottom: 5px;
+        }
+
+        .ceo-details ul {
+            list-style: none;
+            padding-left: 0;
+        }
+
+        .ceo-details li {
+            padding: 5px 0;
+            font-size: 0.95rem;
+            position: relative;
+            padding-left: 20px;
+        }
+
+        .ceo-details li::before {
+            content: '\2022'; /* Bullet point */
+            color: var(--color-tertiary);
+            font-weight: bold;
+            display: inline-block;
+            width: 1em;
+            margin-left: -1em;
+            position: absolute;
+            left: 0;
+        }
+
+        /* ------------------------------------- */
+        /* 11. Technology Stack */
+        /* ------------------------------------- */
+        .tech-grid {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 15px;
+            margin-top: 40px;
+        }
+
+        .tech-badge {
+            background-color: var(--color-white);
+            border: 2px solid var(--color-primary);
+            color: var(--color-primary);
+            padding: 10px 20px;
+            border-radius: 25px;
+            font-weight: 700;
+            transition: all 0.3s ease;
+        }
+
+        .tech-badge:hover {
+            background-color: var(--color-primary);
+            color: var(--color-white);
+            transform: scale(1.05);
+            box-shadow: 0 5px 15px var(--color-shadow-soft);
+        }
+        
+        .powered-by {
+            margin-top: 30px;
+            font-style: italic;
+            font-weight: 500;
+            color: var(--color-tertiary);
+        }
+
+        /* ------------------------------------- */
+        /* 12. Future Roadmap */
+        /* ------------------------------------- */
+        .roadmap-list {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            position: relative;
+            padding-top: 50px;
+            overflow-x: auto;
+            white-space: nowrap;
+        }
+
+        .roadmap-list::before {
+            content: '';
+            position: absolute;
+            top: 50px;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background-color: #e2e8f0;
+        }
+
+        .roadmap-item {
+            display: inline-block;
+            width: 250px;
+            text-align: center;
+            padding: 0 10px;
+            position: relative;
+            z-index: 1;
+            white-space: normal;
+        }
+
+        .roadmap-dot {
+            width: 20px;
+            height: 20px;
+            background-color: var(--color-primary);
+            border: 5px solid var(--color-white);
+            border-radius: 50%;
+            position: absolute;
+            top: 43px;
+            left: 50%;
+            transform: translateX(-50%);
+            transition: background-color 0.8s ease;
+        }
+
+        .roadmap-item.is-visible .roadmap-dot {
+            background-color: var(--color-secondary);
+        }
+
+        .roadmap-content {
+            margin-top: 70px;
+            padding: 15px;
+            border-radius: 8px;
+            background-color: var(--color-white);
+            box-shadow: 0 5px 15px var(--color-shadow-soft);
+            transition: transform 0.3s ease;
+        }
+
+        .roadmap-content h4 {
+            font-size: 1.1rem;
+            color: var(--color-secondary);
+        }
+
+        /* ------------------------------------- */
+        /* 13. Contact Section */
+        /* ------------------------------------- */
+        .contact-section {
+            background-color: var(--color-white);
+        }
+
+        .contact-info-grid {
+            display: flex;
+            justify-content: space-around;
+            gap: 30px;
+            margin-top: 50px;
+            flex-wrap: wrap;
+        }
+
+        .contact-item {
+            flex: 1;
+            min-width: 280px;
+            padding: 25px;
+            border-radius: 12px;
+            text-align: center;
+            box-shadow: 0 5px 20px var(--color-shadow-soft);
+            border: 1px solid #e2e8f0;
+            transition: transform 0.3s ease, border-color 0.3s ease;
+        }
+
+        .contact-item:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 30px rgba(15, 23, 42, 0.1);
+            border-color: var(--color-secondary);
+        }
+
+        .contact-item i {
+            font-size: 2rem;
+            color: var(--color-primary);
+            background-color: var(--color-secondary);
+            padding: 15px;
+            border-radius: 50%;
+            margin-bottom: 15px;
+            color: var(--color-white);
+        }
+
+        .contact-item h4 {
+            font-size: 1.2rem;
+            margin-bottom: 10px;
+            font-weight: 700;
+        }
+
+        .contact-item p, .contact-item a {
+            color: var(--color-primary);
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .contact-item a:hover {
+            color: var(--color-secondary);
+        }
+
+
+        /* ------------------------------------- */
+        /* 14. Footer */
+        /* ------------------------------------- */
+        .footer-section {
+            background-color: var(--color-primary);
+            color: rgba(255, 255, 255, 0.7);
+            padding: 50px 0 20px;
+            font-size: 0.9rem;
+        }
+
+        .footer-grid {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 30px;
+        }
+
+        .footer-col {
+            min-width: 200px;
+        }
+
+        .footer-logo {
+            font-size: 1.5rem;
+            font-weight: 900;
+            color: var(--color-white);
+            margin-bottom: 10px;
+        }
+
+        .footer-logo span {
+            color: var(--color-secondary);
+        }
+
+        .footer-col h4 {
+            font-size: 1.1rem;
+            color: var(--color-white);
+            margin-bottom: 15px;
+            border-bottom: 2px solid var(--color-tertiary);
+            display: inline-block;
+            padding-bottom: 5px;
+        }
+
+        .footer-col ul {
+            list-style: none;
+        }
+
+        .footer-col ul li a {
+            text-decoration: none;
+            color: rgba(255, 255, 255, 0.7);
+            display: block;
+            padding: 5px 0;
+            transition: color 0.3s ease;
+        }
+
+        .footer-col ul li a:hover {
+            color: var(--color-secondary);
+            padding-left: 5px;
+        }
+
+        .footer-bottom {
+            margin-top: 40px;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            text-align: center;
+        }
+
+        .footer-bottom p {
+            margin-bottom: 5px;
+        }
+
+        /* ------------------------------------- */
+        /* 15. Media Queries (Responsiveness) */
+        /* ------------------------------------- */
+        @media (max-width: 1024px) {
+            .mv-grid {
+                flex-direction: column;
+            }
+            .roadmap-list {
+                justify-content: flex-start;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .section-padding { padding: 60px 0; }
+            /* Navigation */
+            .nav-links { display: none; }
+            .menu-toggle { display: block; }
+
+            /* Hero */
+            .hero-title { font-size: 3rem; }
+            .hero-tagline { font-size: 1.5rem; }
+            .hero-actions .btn {
+                display: block;
+                margin: 15px 0;
+            }
+
+            /* Audience Tabs */
+            .audience-tabs { flex-wrap: wrap; }
+            .tab-btn {
+                flex: 1 1 100%;
+                margin: 5px 0;
+            }
+            
+            /* Roadmap & Contact */
+            .roadmap-item { width: 200px; }
+            .contact-info-grid {
+                flex-direction: column;
+                gap: 20px;
+            }
+            .contact-item { min-width: 100%; }
+            .footer-grid { flex-direction: column; }
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navigation -->
+    <header>
+        <div class="container navbar">
+            <a href="#hero" class="logo">Dambazau <span>EduSuite</span></a>
+            <nav class="desktop-nav">
+                <ul class="nav-links">
+                    <li><a href="#overview">Overview</a></li>
+                    <li><a href="#mission">M&V</a></li>
+                    <li><a href="#solutions">Solutions</a></li>
+                    <li><a href="#ceo">Leadership</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+            </nav>
+            <div class="menu-toggle" id="menu-toggle"><i class="fas fa-bars"></i></div>
+        </div>
+    </header>
+
+    <!-- Mobile Navigation Overlay -->
+    <div class="nav-overlay" id="nav-overlay">
+        <div class="close-btn" id="close-btn"><i class="fas fa-times"></i></div>
+        <ul class="overlay-links">
+            <li><a href="#hero">Home</a></li>
+            <li><a href="#overview">Overview</a></li>
+            <li><a href="#mission">Mission & Vision</a></li>
+            <li><a href="#audience">Target Audience</a></li>
+            <li><a href="#solutions">Core Solutions</a></li>
+            <li><a href="#ceo">Leadership</a></li>
+            <li><a href="#roadmap">Roadmap</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+    </div>
+
+    <!-- 1. Hero Section -->
+    <section id="hero" class="hero-section">
+        <div class="container hero-content animate-on-scroll">
+            <h1 class="hero-title">
+                Dambazau <span class="highlight-text">EduSuite</span>
+            </h1>
+            <p class="hero-tagline">Smart School Management, Simplified.</p>
+            <p class="hero-subtitle">Powered by Abu-Abdurrahman CodeVerge Technology</p>
+            <div class="hero-actions">
+                <a href="#" class="btn btn-primary">Get Started</a>
+                <a href="#" class="btn btn-secondary">Request Demo</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- 2. Company Overview Section -->
+    <section id="overview" class="section-padding text-center">
+        <div class="container">
+            <h2 class="animate-on-scroll">The <span class="highlight-text">Future</span> of EdTech</h2>
+            <p class="subtitle animate-on-scroll">Designing intelligent, secure, and beautiful learning solutions.</p>
+            <div class="overview-content animate-on-scroll">
+                <p style="max-width: 800px; margin: 0 auto 50px; font-size: 1.1rem;">
+                    Dambazau EduSuite is a modern Educational Technology (EdTech) company dedicated to designing and delivering intelligent, secure, and beautifully designed school management and learning solutions. We fuse cutting-edge digital infrastructure with holistic human intelligence principles to create adaptive, efficient, and transformative educational experiences for institutions and individual learners globally.
+                </p>
+            </div>
+            
+            <div class="overview-cards">
+                <div class="overview-card animate-on-scroll">
+                    <i class="fas fa-cogs"></i>
+                    <h3>Intelligent Design</h3>
+                    <p>Building platforms that learn and adapt to the needs of the user, making every interaction purposeful.</p>
+                </div>
+                <div class="overview-card animate-on-scroll" data-delay="100">
+                    <i class="fas fa-shield-alt"></i>
+                    <h3>Secure & Reliable</h3>
+                    <p>Enterprise-grade security and cloud reliability ensure your data and learning environment are always protected and available.</p>
+                </div>
+                <div class="overview-card animate-on-scroll" data-delay="200">
+                    <i class="fas fa-paint-brush"></i>
+                    <h3>Visually Stunning</h3>
+                    <p>Intuitive, clean, and modern UI/UX promotes better engagement and reduces cognitive load.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 3. Brand Mission & Vision -->
+    <section id="mission" class="section-padding" style="background-color: var(--color-white);">
+        <div class="container text-center">
+            <h2 class="animate-on-scroll">Our Purpose</h2>
+            <p class="subtitle animate-on-scroll">Driving education forward with clear intent.</p>
+
+            <div class="mv-grid">
+                <!-- Mission Card -->
+                <div class="mv-card mission animate-on-scroll">
+                    <i class="fas fa-bullseye"></i>
+                    <h3>Mission</h3>
+                    <p>To democratize access to quality education by integrating cutting-edge technology with time-tested pedagogical principles, empowering every learner to achieve their highest intellectual potential and adapt successfully to the demands of the modern world.</p>
+                </div>
+                
+                <!-- Vision Card -->
+                <div class="mv-card vision animate-on-scroll" data-delay="150">
+                    <i class="fas fa-lightbulb"></i>
+                    <h3>Vision</h3>
+                    <p>To be the leading platform for intelligent, comprehensive, and adaptive learning across Africa and beyond, synonymous with educational excellence and the development of future-ready human capital.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 4. Target Audience Section (Tabs) -->
+    <section id="audience" class="section-padding text-center">
+        <div class="container">
+            <h2 class="animate-on-scroll">Who We <span class="highlight-text">Empower</span></h2>
+            <p class="subtitle animate-on-scroll">Solutions tailored for specific growth needs.</p>
+
+            <div class="audience-tabs animate-on-scroll">
+                <button class="tab-btn active" data-tab="primary">
+                    <i class="fas fa-user-tie"></i> Primary Audience
+                </button>
+                <button class="tab-btn" data-tab="secondary">
+                    <i class="fas fa-university"></i> Secondary Audience
+                </button>
+            </div>
+
+            <div class="tab-content animate-on-scroll">
+                <!-- Primary Audience Pane -->
+                <div id="primary" class="tab-pane active">
+                    <h3 style="margin-bottom: 20px; font-weight: 700;">Aspiring Professionals & Continuous Learners</h3>
+                    <div class="audience-grid">
+                        <div class="audience-card">
+                            <h4><i class="fas fa-briefcase"></i> Needs</h4>
+                            <ul>
+                                <li>Accredited courses & certifications.</li>
+                                <li>Practical, job-focused skill building.</li>
+                                <li>Flexible, self-paced learning paths.</li>
+                            </ul>
+                        </div>
+                        <div class="audience-card">
+                            <h4><i class="fas fa-hand-fist"></i> Pain Points</h4>
+                            <ul>
+                                <li>High cost of traditional degrees.</li>
+                                <li>Difficulty finding time to study.</li>
+                                <li>Generic, non-adaptive content.</li>
+                            </ul>
+                        </div>
+                        <div class="audience-card">
+                            <h4><i class="fas fa-user"></i> Profile</h4>
+                            <p>Young adults (18-35) & Career Professionals (30-50). Tech-savvy, goal-oriented, value flexibility.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Secondary Audience Pane -->
+                <div id="secondary" class="tab-pane">
+                    <h3 style="margin-bottom: 20px; font-weight: 700;">Educational Institutions & Corporate L&D</h3>
+                    <div class="audience-grid">
+                        <div class="audience-card">
+                            <h4><i class="fas fa-cogs"></i> Institutions</h4>
+                            <p>Universities, Polytechnics, K-12 Schools. Need robust LMS for course and data management.</p>
+                        </div>
+                        <div class="audience-card">
+                            <h4><i class="fas fa-city"></i> Corporate L&D</h4>
+                            <p>Companies needing tailored employee onboarding, continuous professional training, and compliance tracking.</p>
+                        </div>
+                        <div class="audience-card">
+                            <h4><i class="fas fa-chart-line"></i> Value Sought</h4>
+                            <p>Scalability, easy integration, reliable data analytics, and streamlined administrative overhead.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 5. Key Brand Messaging (Glassmorphism) -->
+    <section id="messaging" class="section-padding messaging-section">
+        <div class="container text-center">
+            <h2 style="color: var(--color-primary);" class="animate-on-scroll">Our <span class="highlight-text">Value</span> Proposition</h2>
+            <p class="subtitle animate-on-scroll">The fusion of wisdom and technology for intelligent growth.</p>
+
+            <div class="message-grid">
+                <div class="message-card animate-on-scroll">
+                    <i class="fas fa-brain"></i>
+                    <h4>Intelligent Learning</h4>
+                    <p><strong>"Learn Smarter, Not Just Harder."</strong> Personalized, adaptive journeys driven by data science.</p>
+                </div>
+                <div class="message-card animate-on-scroll" data-delay="100">
+                    <i class="fas fa-globe-africa"></i>
+                    <h4>Digital Bridge</h4>
+                    <p><strong>"The Future of Education is Now Accessible."</strong> Breaking barriers to deliver world-class content anywhere.</p>
+                </div>
+                <div class="message-card animate-on-scroll" data-delay="200">
+                    <i class="fas fa-hands-helping"></i>
+                    <h4>Holistic Growth</h4>
+                    <p><strong>"Beyond the Degree: Cultivating Human Intelligence."</strong> Focus on critical thinking and essential soft skills.</p>
+                </div>
+                <div class="message-card animate-on-scroll" data-delay="300">
+                    <i class="fas fa-handshake"></i>
+                    <h4>Reliability & Trust</h4>
+                    <p><strong>"Education You Can Build A Career On."</strong> Validated knowledge and recognized qualifications from experts.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 6. Core Solutions – What We Do -->
+    <section id="solutions" class="section-padding text-center">
+        <div class="container">
+            <h2 class="animate-on-scroll">Core <span class="highlight-text">Solutions</span></h2>
+            <p class="subtitle animate-on-scroll">Comprehensive tools for seamless school management.</p>
+
+            <div class="solutions-grid">
+                <div class="solution-item animate-on-scroll">
+                    <div class="solution-icon"><i class="fas fa-users"></i></div>
+                    <span>Student & Staff Management</span>
+                </div>
+                <div class="solution-item animate-on-scroll" data-delay="50">
+                    <div class="solution-icon"><i class="fas fa-clipboard-list"></i></div>
+                    <span>Academic Records & Results</span>
+                </div>
+                <div class="solution-item animate-on-scroll" data-delay="100">
+                    <div class="solution-icon"><i class="fas fa-file-alt"></i></div>
+                    <span>Report Cards & Transcripts</span>
+                </div>
+                <div class="solution-item animate-on-scroll" data-delay="150">
+                    <div class="solution-icon"><i class="fas fa-credit-card"></i></div>
+                    <span>Fees, Payments & Receipts</span>
+                </div>
+                <div class="solution-item animate-on-scroll" data-delay="200">
+                    <div class="solution-icon"><i class="fas fa-qrcode"></i></div>
+                    <span>ID Cards & QR Verification</span>
+                </div>
+                <div class="solution-item animate-on-scroll" data-delay="250">
+                    <div class="solution-icon"><i class="fas fa-comments"></i></div>
+                    <span>Communication Tools (SMS/Email)</span>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- 7. Key Platform Features (Timeline) -->
+    <section id="features" class="section-padding" style="background-color: var(--color-white);">
+        <div class="container text-center">
+            <h2 class="animate-on-scroll">Platform <span class="highlight-text">Features</span></h2>
+            <p class="subtitle animate-on-scroll">Built on secure, modern, and reliable technology.</p>
+            
+            <div class="timeline">
+                <div class="timeline-item animate-on-scroll">
+                    <div class="timeline-item-icon"><i class="fas fa-cloud"></i></div>
+                    <h4>Cloud-based Infrastructure</h4>
+                    <p>Hosted on reliable, scalable servers (Firebase powered) for maximum uptime.</p>
+                </div>
+                <div class="timeline-item animate-on-scroll">
+                    <div class="timeline-item-icon"><i class="fas fa-fingerprint"></i></div>
+                    <h4>Secure Role-based Authentication</h4>
+                    <p>Industry-standard secure login and role-based access control for all users.</p>
+                </div>
+                <div class="timeline-item animate-on-scroll">
+                    <div class="timeline-item-icon"><i class="fas fa-certificate"></i></div>
+                    <h4>QR-Verified Documents</h4>
+                    <p>Ensure the authenticity of all academic records, transcripts, and certificates.</p>
+                </div>
+                <div class="timeline-item animate-on-scroll">
+                    <div class="timeline-item-icon"><i class="fas fa-paint-roller"></i></div>
+                    <h4>Custom School Branding</h4>
+                    <p>Seamlessly integrate your institution's logo and color schemes into the platform interface.</p>
+                </div>
+                <div class="timeline-item animate-on-scroll">
+                    <div class="timeline-item-icon"><i class="fas fa-database"></i></div>
+                    <h4>Real-time Data Backup</h4>
+                    <p>Continuous data backup and recovery protocols to prevent any loss of critical information.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 8. CEO / MANAGING DIRECTOR SECTION -->
+    <section id="ceo" class="ceo-section">
+        <div class="container text-center">
+            <h2 style="color: var(--color-white); margin-bottom: 50px;" class="animate-on-scroll">Executive <span class="highlight-text">Leadership</span></h2>
+            
+            <div class="ceo-card animate-on-scroll">
+                <div class="ceo-photo-frame">
+                    <!-- Placeholder Photo: Replace with actual image URL -->
+                    <img src="images/aliyu.jpg" alt="CEO / Managing Director Photo" class="ceo-photo">
+                </div>
+                
+                <h3 class="ceo-name">Aliyu Bashir Lawan</h3>
+                <p class="ceo-title">CEO & Managing Director</p>
+                
+                <p class="ceo-bio">
+                    Mr. Aliyu B. Lawan is the driving force behind Dambazau EduSuite. His expertise spans software development, IT consultancy, and data management, ensuring the platform is technologically robust and strategically aligned with future educational demands.
+                </p>
+
+                <div class="ceo-details">
+                    <h4>Professional Roles & Expertise</h4>
+                    <ul>
+                        <li>Software Developer</li>
+                        <li>Graphic Designer</li>
+                        <li>IT Consultant</li>
+                        <li>Data Management Specialist</li>
+                    </ul>
+
+                    <h4>Leadership & Business Profile</h4>
+                    <ul>
+                        <li>Founder, Abu-Abdurrahman CodeVerge Technology</li>
+                        <li>Co-Founder, AliSun Mart</li>
+                        <li>Director of Logistics & ICT, Synergy Cluster Limited</li>
+                        <li>Assistant Director of Operations, BITCAGS LTD</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 9. Technology Stack -->
+    <section id="tech-stack" class="section-padding text-center">
+        <div class="container">
+            <h2 class="animate-on-scroll">Our <span class="highlight-text">Technology</span> Stack</h2>
+            <p class="subtitle animate-on-scroll">Robust, modern, and scalable architecture.</p>
+
+            <div class="tech-grid animate-on-scroll">
+                <div class="tech-badge">HTML5</div>
+                <div class="tech-badge">CSS3</div>
+                <div class="tech-badge">JavaScript (Vanilla)</div>
+                <div class="tech-badge">Firebase (Cloud Backend)</div>
+                <div class="tech-badge">QR Code Systems</div>
+                <div class="tech-badge">Responsive Design</div>
+            </div>
+            
+            <p class="powered-by animate-on-scroll">Developed and Powered by **Abu-Abdurrahman CodeVerge Technology**</p>
+        </div>
+    </section>
+
+    <!-- 10. Future Roadmap -->
+    <section id="roadmap" class="section-padding" style="background-color: var(--color-light);">
+        <div class="container text-center">
+            <h2 class="animate-on-scroll">Future <span class="highlight-text">Roadmap</span></h2>
+            <p class="subtitle animate-on-scroll">What's next in intelligent education.</p>
+
+            <div class="roadmap-list animate-on-scroll">
+                <div class="roadmap-item animate-on-scroll">
+                    <div class="roadmap-dot"></div>
+                    <div class="roadmap-content">
+                        <h4>Phase 1: Portals</h4>
+                        <p>Launch dedicated Parent & Student Portals for tracking and engagement.</p>
+                    </div>
+                </div>
+                <div class="roadmap-item animate-on-scroll" data-delay="100">
+                    <div class="roadmap-dot"></div>
+                    <div class="roadmap-content">
+                        <h4>Phase 2: CBT System</h4>
+                        <p>Integration of a robust, secure Computer Based Testing (CBT) / Online Examination System.</p>
+                    </div>
+                </div>
+                <div class="roadmap-item animate-on-scroll" data-delay="200">
+                    <div class="roadmap-dot"></div>
+                    <div class="roadmap-content">
+                        <h4>Phase 3: Mobile Apps</h4>
+                        <p>Native mobile applications (iOS/Android) for on-the-go management and learning.</p>
+                    </div>
+                </div>
+                <div class="roadmap-item animate-on-scroll" data-delay="300">
+                    <div class="roadmap-dot"></div>
+                    <div class="roadmap-content">
+                        <h4>Phase 4: Comms</h4>
+                        <p>Direct SMS & WhatsApp Integration for instant, reliable communication.</p>
+                    </div>
+                </div>
+                <div class="roadmap-item animate-on-scroll" data-delay="400">
+                    <div class="roadmap-dot"></div>
+                    <div class="roadmap-content">
+                        <h4>Phase 5: Full LMS</h4>
+                        <p>Complete Learning Management System (LMS) modules for course delivery and interaction.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 11. CONTACT & FOOTER SECTION -->
+    <section id="contact" class="contact-section section-padding">
+        <div class="container text-center">
+            <h2 class="animate-on-scroll">Get In <span class="highlight-text">Touch</span></h2>
+            <p class="subtitle animate-on-scroll">We are ready to empower your institution's digital transformation.</p>
+
+            <div class="contact-info-grid">
+                <div class="contact-item animate-on-scroll">
+                    <i class="fas fa-phone-alt"></i>
+                    <h4>Phone & Support</h4>
+                    <p><a href="tel:+2348107907647">+234 810 790 7647</a></p>
+                    <p><a href="tel:+2349075977744">+234 907 597 7744</a></p>
+                </div>
+                <div class="contact-item animate-on-scroll" data-delay="100">
+                    <i class="fas fa-envelope"></i>
+                    <h4>General Enquiries</h4>
+                    <p><a href="mailto:dambazauedusuite@gmail.com">dambazauedusuite@gmail.com</a></p>
+                </div>
+                <div class="contact-item animate-on-scroll" data-delay="200">
+                    <i class="fas fa-map-marker-alt"></i>
+                    <h4>Our Location</h4>
+                    <p>2nd Gate Janbulo, Gwarzo Road, Kano State, Nigeria</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer-section">
+        <div class="container footer-grid">
+            <div class="footer-col">
+                <p class="footer-logo">Dambazau <span>EduSuite</span></p>
+                <p>Smart School Management, Simplified.</p>
+            </div>
+            
+            <div class="footer-col">
+                <h4>Solutions</h4>
+                <ul>
+                    <li><a href="#solutions">Management System</a></li>
+                    <li><a href="#solutions">Academic Records</a></li>
+                    <li><a href="#solutions">Fees & Payments</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-col">
+                <h4>Company</h4>
+                <ul>
+                    <li><a href="#overview">About Us</a></li>
+                    <li><a href="#mission">Mission & Vision</a></li>
+                    <li><a href="#ceo">Leadership</a></li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="container footer-bottom">
+            <p>&copy; 2025 Dambazau EduSuite. All rights reserved.</p>
+            <p style="color: var(--color-tertiary);">Powered by Abu-Abdurrahman CodeVerge Technology</p>
+        </div>
+    </footer>
+
+    <!-- JavaScript for Interactivity and Animations -->
+    <script>
+        // -------------------------------------
+        // 1. Mobile Menu Toggle Logic
+        // -------------------------------------
+        document.addEventListener('DOMContentLoaded', () => {
+            const menuToggle = document.getElementById('menu-toggle');
+            const navOverlay = document.getElementById('nav-overlay');
+            const closeBtn = document.getElementById('close-btn');
+            const overlayLinks = document.querySelectorAll('#nav-overlay a');
+
+            const toggleMenu = () => {
+                navOverlay.classList.toggle('open');
+                document.body.style.overflow = navOverlay.classList.contains('open') ? 'hidden' : 'auto';
+            };
+
+            menuToggle.addEventListener('click', toggleMenu);
+            closeBtn.addEventListener('click', toggleMenu);
+
+            // Close menu when an overlay link is clicked (for navigation)
+            overlayLinks.forEach(link => {
+                link.addEventListener('click', toggleMenu);
+            });
+        });
+
+        // -------------------------------------
+        // 2. Tab Functionality (Target Audience)
+        // -------------------------------------
+        document.addEventListener('DOMContentLoaded', () => {
+            const tabButtons = document.querySelectorAll('.tab-btn');
+            const tabPanes = document.querySelectorAll('.tab-pane');
+
+            // Default to showing the primary tab
+            if (tabPanes.length > 0) {
+                tabPanes[0].classList.add('active');
+            }
+
+            const switchTab = (tabId) => {
+                tabButtons.forEach(btn => btn.classList.remove('active'));
+                tabPanes.forEach(pane => pane.classList.remove('active'));
+
+                document.querySelector(`[data-tab="${tabId}"]`).classList.add('active');
+                document.getElementById(tabId).classList.add('active');
+            };
+
+            tabButtons.forEach(button => {
+                button.addEventListener('click', () => {
+                    const tabId = button.getAttribute('data-tab');
+                    switchTab(tabId);
+                });
+            });
+        });
+
+        // -------------------------------------
+        // 3. Scroll Reveal Animation Logic (Intersection Observer)
+        // -------------------------------------
+        document.addEventListener('DOMContentLoaded', () => {
+            const observer = new IntersectionObserver((entries, observer) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        // Apply animation with delay
+                        const delay = entry.target.getAttribute('data-delay') || 0;
+                        setTimeout(() => {
+                            entry.target.classList.add('is-visible');
+                        }, delay);
+                        
+                        // Stop observing once visible
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, {
+                root: null, // viewport
+                rootMargin: '0px',
+                threshold: 0.1 // 10% of item visible
+            });
+
+            // Target all elements that need scroll animation
+            const animatedElements = document.querySelectorAll('.animate-on-scroll, .ceo-card');
+            animatedElements.forEach(el => {
+                observer.observe(el);
+            });
+        });
+    </script>
+</body>
+</html>
